@@ -1,0 +1,10 @@
+{
+  "jdk.jdkhome": "C:\\Users\\tntt0\\.vscode\\jdk-27",
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-27",
+      "path": "C:\\Users\\tntt0\\.vscode\\jdk-27",
+      "default": true
+    }
+  ]
+}
