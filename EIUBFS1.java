@@ -1,9 +1,12 @@
+
 import java.util.*;
 
 public class EIUBFS1 {
+    static StringBuilder sb = new StringBuilder();
+
     static class Vertex {
         int id;
-        boolean visited;
+        boolean visited = false;
         ArrayList<Vertex> neighbors = new ArrayList<>();
 
         Vertex(int id) {
@@ -11,26 +14,27 @@ public class EIUBFS1 {
         }
     }
 
-    static void bfs(Vertex start, StringBuilder sb) {
-    Queue<Vertex> queue = new ArrayDeque<>();
+    static void bfs(Vertex start) {
+        Queue<Vertex> queue = new ArrayDeque<>();
 
-    start.visited = true;
-    queue.offer(start);
+        start.visited = true;
+        queue.offer(start);
 
-    while (!queue.isEmpty()) {
-        Vertex u = queue.poll();
-        sb.append(u.id).append(' ');
+        while (!queue.isEmpty()) {
+            Vertex u = queue.poll();
 
-        for (Vertex v : u.neighbors) {
-            if (!v.visited) {
-                v.visited = true;
-                queue.offer(v);
+            sb.append(u.id).append(" ");
+
+            for (Vertex v : u.neighbors) {
+                if (!v.visited) {
+                    v.visited = true;
+                    queue.offer(v);
+                }
             }
         }
     }
-}
 
-    public static void main(String[] args)  {
+    public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
         int n = sc.nextInt();
@@ -42,7 +46,7 @@ public class EIUBFS1 {
             graph[i] = new Vertex(i);
         }
 
-        // Đồ thị có hướng: chỉ thêm cạnh u -> v
+        // Đồ thị có hướng
         for (int i = 0; i < m; i++) {
             int u = sc.nextInt();
             int v = sc.nextInt();
@@ -50,15 +54,16 @@ public class EIUBFS1 {
             graph[u].neighbors.add(graph[v]);
         }
 
-        // Xét các đỉnh kề theo thứ tự tăng dần
+        // Sắp xếp các đỉnh kề tăng dần
         for (Vertex v : graph) {
-            v.neighbors.sort((a, b) -> Integer.compare(a.id, b.id));
+            v.neighbors.sort(
+                (a, b) -> Integer.compare(a.id, b.id)
+            );
         }
 
-        StringBuilder sb = new StringBuilder();
+        bfs(graph[0]);
 
-        bfs(graph[0], sb);
-
-        System.out.println(sb.toString());
+        System.out.println(sb);
+        sc.close();
     }
 }
